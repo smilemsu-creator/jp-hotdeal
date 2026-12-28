@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>일본 핫딜</title>
+<meta name="claude:search" content="일본 특가 블로그 글을 모아 한국어로 보여주는 핫딜 게시판. 분야별 탭, 검색, 원화 환산, 관심 키워드 강조가 있고 누르면 원문으로 이동한다. 뽐뿌 같은 최신순 목록 화면.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1b1613,#f4ece4);--sub:light-dark(#6d625a,#b3a69b);--line:light-dark(#ebe4dd,#342c25);--red:light-dark(#c8102e,#ff6b78);--head:#ffd400;--mark:light-dark(#fff6c4,#3b3210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:860px;margin:auto;padding-inline:16px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #1c6dd0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--head);color:#1b1613;padding-block:16px 14px}
+h1{margin:0;font-size:32px;line-height:1.05;font-weight:900;color:#c8102e}
+#stat{margin:6px 0 12px;font-size:14px}
+#q{width:100%;height:46px;border:2px solid #1b1613;border-radius:6px;background:#fff;color:#1b1613;padding:0 12px;font-size:16px}
+#tabs{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink)}
+#tabs div{display:flex;overflow-x:auto;scrollbar-width:none}
+#tabs button{flex:none;border:0;background:none;padding:0 12px;font-weight:700;color:var(--sub);border-bottom:4px solid transparent}
+#tabs [aria-pressed=true]{color:var(--red);border-color:var(--red)}
+</style>
+<header><div class="in"><h1>일본 핫딜</h1><p id="stat">불러오는 중</p>
+<input id="q" type="search" placeholder="상품명, 브랜드 검색 (한국어·일본어)" aria-label="검색"></div></header>
+<nav id="tabs" aria-label="분야"><div class="in"></div></nav>
+<style>
+#keys{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding-block:10px;font-size:14px}
+#keys button,#keys input{height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 10px}
+#keys input{flex:1 1 150px;font-size:16px}#keys button.k{background:var(--mark)}
+#list{list-style:none;margin:0 auto;padding:0}#list li>div:not(.m){grid-column:1}
+#list li{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-block:13px}
+#list li.hit{background:var(--mark);box-shadow:0 0 0 100vmax var(--mark);clip-path:inset(0 -100vmax)}
+#list img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:6px;grid-column:2;grid-row:1/4}
+#list .t{color:inherit;text-decoration:none;font-weight:600;font-size:17px}
+#list .t:visited{color:var(--sub)}#list .t:hover{text-decoration:underline}
+.end .t{text-decoration:line-through;color:var(--sub)}
+.p{margin-top:3px}.p b{color:var(--red);font-size:21px}.p span{margin-left:7px;font-size:14px;color:var(--sub)}.p .off{color:var(--red);font-weight:700}
+.n{font-size:14px;margin-top:2px}.m{font-size:13px;color:var(--sub);margin-top:4px;grid-column:1/-1}
+.m a{color:inherit;display:inline-block;padding:6px 8px 6px 0}.m strong{color:var(--red)}
+#more{display:block;width:100%;margin:12px 0;border:2px solid var(--ink);border-radius:6px;background:none;font-weight:700}
+#none{padding:32px 0;color:var(--sub)}
+footer{border-top:2px solid var(--ink);margin-top:20px;padding-block:14px 40px;font-size:14px;color:var(--sub)}
+footer a{color:var(--ink);display:inline-block;padding:10px 14px 10px 0}
+</style>
+<main class="in"><div id="keys"></div><ul id="list"></ul><p id="none" hidden></p><button id="more" hidden>더 보기</button></main>
+<footer><div class="in"><div>직접 확인할 곳<br>
+<a href="https://kakaku.com/">카카쿠닷컴 최저가</a><a href="https://x.com/search?q=%E5%8D%8A%E9%A1%8D%20%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3&f=live">X 반값 쿠폰 실시간</a><a href="https://tokubai.co.jp/">토쿠바이 동네 전단지</a></div>
+<p id="src"></p><p>가격과 재고는 글이 올라온 시점 기준이야. 사기 전에 원문과 판매 페이지에서 확인해. 원화는 참고용 환산가. <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i), CAT=[['all','전체'],['it','가전·IT'],['life','생필품·식품'],['pay','쿠폰·페이'],['etc','책·패션·기타'],['key','관심']];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('jhd_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('jhd_'+k,JSON.stringify(v))}catch{}}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const link=(u,x,c)=>{const a=el('a',c,x);if(/^https?:\/\//.test(u))a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+const num=n=>n.toLocaleString('ko-KR');
+let D={items:[]},cat=store.get('cat','all'),keys=store.get('keys',[]),show=50;
+if(!CAT.some(c=>c[0]===cat))cat='all';
+const text=i=>[i.ko,i.ja,i.note].join(' ').normalize('NFKC').toLowerCase();
+const hit=i=>keys.some(k=>text(i).includes(k.normalize('NFKC').toLowerCase()));
+const ago=s=>{const m=Math.max(0,Math.floor((Date.now()/1000-s)/60));return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
+
+function row(i){
+  const li=el('li',(hit(i)?'hit ':'')+(i.end?'end':''));
+  const h=el('div');h.append(link(i.url,i.ko||i.ja,'t'));li.append(h);
+  if(i.img){const g=el('img');g.loading='lazy';g.alt='';g.referrerPolicy='no-referrer';g.onerror=()=>g.remove();g.src=i.img;li.append(g)}
+  const b=el('div'),p=el('div','p');
+  if(i.price){p.append(el('b','',num(i.price)+'엔'));if(D.rate)p.append(el('span','','약 '+num(Math.round(i.price*D.rate/10)*10)+'원'))}
+  if(i.off)p.append(el('span','off',i.off+'% 할인'));
+  if(p.childNodes.length)b.append(p);
+  if(i.note)b.append(el('div','n',i.note));
+  li.append(b);
+  const m=el('div','m');
+  if(i.end)m.append(el('strong','','종료 '));
+  m.append(i.src+' · '+ago(i.time)+' ');
+  if(i.also.length){m.append(el('strong','',(i.also.length+1)+'곳에서 소개 '));i.also.forEach(a=>m.append(link(a.url,a.src)))}
+  if(/^[A-Z0-9]{10}$/.test(i.asin||''))m.append(link('https://www.amazon.co.jp/dp/'+i.asin,'아마존'),link('https://keepa.com/#!product/5-'+i.asin,'가격 추이'));
+  li.append(m);return li;
+}
+function draw(){
+  const q=$('q').value.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
+  const L=D.items.filter(i=>!i.hide&&(cat==='all'||(cat==='key'?hit(i):i.cat===cat))&&q.every(w=>text(i).includes(w)));
+  $('list').replaceChildren(...L.slice(0,show).map(row));
+  $('more').hidden=L.length<=show;$('none').hidden=!!L.length;
+  $('none').textContent=cat==='key'&&!keys.length?'위에 관심 키워드를 추가하면 해당 상품만 모아서 보여줘.':'조건에 맞는 글이 없어.';
+  $('tabs').firstElementChild.replaceChildren(...CAT.map(([k,n])=>{const b=el('button','',n);b.setAttribute('aria-pressed',k===cat);b.onclick=()=>{cat=k;show=50;store.set('cat',k);draw();if(scrollY>$('tabs').offsetTop)scrollTo(0,$('tabs').offsetTop)};return b}));
+}
+function drawKeys(){
+  const f=el('input');f.id='newkey';f.placeholder='관심 키워드 추가';f.setAttribute('aria-label','관심 키워드 추가');
+  const add=()=>{const v=f.value.trim();if(v&&!keys.includes(v)){keys.push(v);save()}};
+  f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)add()};
+  const b=el('button','','추가');b.onclick=add;
+  $('keys').replaceChildren(...keys.map(k=>{const x=el('button','k',k+' ×');x.setAttribute('aria-label',k+' 삭제');x.onclick=()=>{keys=keys.filter(y=>y!==k);save()};return x}),f,b);
+}
+function save(){store.set('keys',keys);drawKeys();draw()}
+function start(d){
+  D=d;const n=D.items.filter(i=>!i.hide).length;
+  $('stat').textContent=(d.sample?'미리보기 · ':'')+num(n)+'건 · '+ago(d.updated)+' 갱신'+(d.rate?' · 100엔 = '+num(Math.round(d.rate*100))+'원':'');
+  $('src').textContent='모으는 곳: '+d.sources.map(s=>s.name+(s.ok?'':' (이번 수집 실패)')).join(', ');
+  draw();
+}
+$('q').oninput=()=>{show=50;draw()};$('more').onclick=()=>{show+=50;draw()};
+drawKeys();
+if(window.DEALS)start(window.DEALS);
+else fetch('data.json?'+Math.floor(Date.now()/3e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>$('stat').textContent='데이터를 못 불러왔어. 잠시 뒤 새로고침해줘.');
+}
+</script></body></html>
