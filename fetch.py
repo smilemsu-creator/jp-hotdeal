@@ -27,6 +27,16 @@ FEEDS = [
     ("코코토쿠", "https://kojinabi.com/?xml"),
     ("게키도", "https://gekiyasutokka.com/feed"),  # 모음 사이트라 중복 판정에서 뒤로 둠
 ]
+# 브랜드 소식용: 할인 이야기가 있고 브랜드 이름이 나온 글만 씀
+NEWS = [
+    ("구루메 워치", "https://gourmet.watch.impress.co.jp/data/rss/1.0/grw/feed.rdf"),
+    ("PR TIMES", "https://prtimes.jp/index.rdf"),
+]
+BRANDS = [(b["id"], re.compile(b["re"], re.I)) for b in json.loads((ROOT / "site" / "brands.json").read_text("utf-8"))]
+PROMO = re.compile(r"クーポン|半額|割引|円引|%引|円オフ|OFF|オフ|セール|無料|増量|特価|値下げ|福袋|お得|限定価格|"
+                   r"感謝祭|年末祭|新年祭|創業祭|初売り|還元|キャンペーン|食べ放題|サイズアップ|\d+円で", re.I)
+NOT_PROMO = re.compile(r"株価|決算|業績|逮捕|事故|求人|採用|提訴|値上げ|食中毒|異物|資金調達|導入事例|業務提携|セミナー|"
+                       r"ウェビナー|無料(相談|診断|体験会|資料)|グランドオープン|出店")
 CATS = ("it", "life", "pay", "etc")
 SKIP_TAGS = {"未分類"}  # 절약속보의 일반 뉴스
 
@@ -105,6 +115,27 @@ def find_image(e, body):
     return ""
 
 
+def brands_of(title):
+    t = nfkc(title)
+    return [i for i, pat in BRANDS if pat.search(t)][:6]
+
+
+def until_of(title, ts):
+    """제목에 적힌 마감일 -> 그날 끝나는 시각(일본 시간)"""
+    t, day = nfkc(title), time.gmtime(ts + 9 * 3600)
+    y, mon, d = day.tm_year, None, None
+    m = re.search(r"(?:(\d{1,2})月|(\d{1,2})/)(\d{1,2})日?\s*(?:\([^)]{1,4}\))?\s*まで", t) \
+        or re.search(r"[~〜]\s*(?:(\d{1,2})月|(\d{1,2})/)(\d{1,2})", t)
+    if m:
+        mon, d = int(m.group(1) or m.group(2)), int(m.group(3))
+        y += mon < day.tm_mon - 6
+    elif re.search(r"(本日|今日)(まで|限り|限定)|24時まで", t):
+        mon, d = day.tm_mon, day.tm_mday
+    if not mon or not (1 <= mon <= 12 and 1 <= d <= 31):
+        return 0
+    return timegm((y, mon, d, 23, 59, 59)) - 9 * 3600
+
+
 def parse(src, raw):
     now, out = int(time.time()), []
     for e in feedparser.parse(raw).entries:
@@ -121,9 +152,17 @@ def parse(src, raw):
             "price": price_of(title), "off": off_of(title),
             "cat": guess_cat(title, tags), "img": image_of(e, body),
             "asin": asins.pop() if len(asins) == 1 else "",
+            "b": brands_of(title), "until": until_of(title, ts),
             "end": "終了" in title or "売り切れ" in title, "also": [],
         })
     return out
+
+
+def fetch_news(feed):
+    items, ok = fetch_one(feed)
+    keep = [i | {"news": 1} for i in items if i["b"] and PROMO.search(nfkc(i["ja"])) and not NOT_PROMO.search(nfkc(i["ja"]))]
+    log(f"[브랜드] {feed[0]}: {len(keep)}건")
+    return keep, ok
 
 
 def fetch_one(feed):
@@ -153,6 +192,8 @@ def same_deal(a, b):
         return common / min(len(ga), len(gb)) >= 0.45
     if a["asin"] and a["asin"] == b["asin"]:
         return True
+    if a.get("news") and b.get("news"):
+        return bool(set(a["b"]) & set(b["b"])) and common / min(len(ga), len(gb)) >= 0.6
     return a["price"] == b["price"] and common / len(ga | gb) >= 0.85
 
 
@@ -168,7 +209,7 @@ def merge(old, new):
         hit = urls.get(n["url"])
         if hit:
             if hit["url"] == n["url"] and hit["ja"] != n["ja"]:
-                hit.update({k: n[k] for k in ("ja", "price", "off", "end", "time")})
+                hit.update({k: n[k] for k in ("ja", "price", "off", "end", "time", "b", "until")})
                 hit.pop("ko", None)
             continue
         hit = next((i for i in items if i["src"] != n["src"] and same_deal(i, n)), None)
@@ -182,7 +223,7 @@ def merge(old, new):
             hit = n
         urls[n["url"]] = hit
     cut = time.time() - KEEP_DAYS * 86400
-    items = [i for i in items if i["time"] > cut]
+    items = [i for i in items if i["time"] > cut or i.get("until", 0) > time.time()]
     return sorted(items, key=lambda i: -i["time"])[:KEEP_MAX]
 
 
@@ -251,9 +292,13 @@ def main():
     old = load_old()
     with ThreadPoolExecutor(6) as pool:
         got = list(pool.map(fetch_one, FEEDS))
+        news = list(pool.map(fetch_news, NEWS))
     if not any(ok for _, ok in got):
         sys.exit("모든 사이트 수집 실패 - 기존 화면을 그대로 둠")
-    items = merge(old.get("items", []), [i for part, _ in got for i in part])
+    prev = old.get("items", [])
+    for i in prev:  # 브랜드 목록이 바뀌어도 예전 글에 반영
+        i["b"], i["until"] = brands_of(i["ja"]), until_of(i["ja"], i["time"])
+    items = merge(prev, [i for part, _ in got + news for i in part])
     translate(items)
     rate = old.get("rate")
     try:
@@ -263,7 +308,7 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({
         "updated": int(time.time()), "rate": rate,
-        "sources": [{"name": f[0], "ok": ok} for f, (_, ok) in zip(FEEDS, got)],
+        "sources": [{"name": f[0], "ok": ok} for f, (_, ok) in zip(FEEDS + NEWS, got + news)],
         "items": items}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     log(f"[완료] {len(items)}건 저장")
 

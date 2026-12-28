@@ -20,6 +20,7 @@
 
 ## 구조
 - `fetch.py`: RSS 수집과 번역. 사이트 추가는 `FEEDS`
+- `site/brands.json`: 브랜드 이름 인식 규칙과 공식 링크. 추가하면 바로 반영되고 링크 점검이 자동으로 돎
 - `worker/index.js`: 사진 인식과 가격 검색 (Cloudflare Worker). 키는 여기서만 쓰고 화면에는 안 나감
 - `site/zxing/`: 바코드 인식기 zxing-wasm 3.1.9 (MIT)
 
