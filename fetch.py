@@ -32,6 +32,7 @@ NEWS = [
     ("구루메 워치", "https://gourmet.watch.impress.co.jp/data/rss/1.0/grw/feed.rdf"),
     ("PR TIMES", "https://prtimes.jp/index.rdf"),
 ]
+NO_PRICE = {"구루메 워치", "PR TIMES", "코코토쿠"}  # 행사 소개라 제목의 금액이 상품값이 아닐 때가 많음
 BRANDS = [(b["id"], re.compile(b["re"], re.I)) for b in json.loads((ROOT / "site" / "brands.json").read_text("utf-8"))]
 PROMO = re.compile(r"クーポン|半額|割引|円引|%引|円オフ|OFF|オフ|セール|無料|増量|特価|値下げ|福袋|お得|限定価格|"
                    r"感謝祭|年末祭|新年祭|創業祭|初売り|還元|キャンペーン|食べ放題|サイズアップ|\d+円で", re.I)
@@ -149,7 +150,7 @@ def parse(src, raw):
         asins = set(re.findall(r"amazon\.co\.jp/[^\"'\s<>]*?(?:dp|gp/product)/([A-Z0-9]{10})", body))
         out.append({
             "ja": title, "url": url, "src": src, "time": ts,
-            "price": price_of(title), "off": off_of(title),
+            "price": None if src in NO_PRICE else price_of(title), "off": off_of(title),
             "cat": guess_cat(title, tags), "img": image_of(e, body),
             "asin": asins.pop() if len(asins) == 1 else "",
             "b": brands_of(title), "until": until_of(title, ts),
@@ -298,6 +299,8 @@ def main():
     prev = old.get("items", [])
     for i in prev:  # 브랜드 목록이 바뀌어도 예전 글에 반영
         i["b"], i["until"] = brands_of(i["ja"]), until_of(i["ja"], i["time"])
+        if i["src"] in NO_PRICE:
+            i["price"] = None
     items = merge(prev, [i for part, _ in got + news for i in part])
     translate(items)
     rate = old.get("rate")
