@@ -78,7 +78,7 @@ const SCHEMA = {
 async function identify({ image }, env) {
   if (typeof image !== "string" || !/^[A-Za-z0-9+/]+=*$/.test(image)) throw new UserError("사진을 읽지 못했어.");
   if (image.length > MAX_IMAGE) throw new UserError("사진이 너무 커.", 413);
-  if (!env.GEMINI_API_KEY) throw new UserError("Gemini 키가 없어서 사진 인식을 못 해.", 503);
+  if (!env.GEMINI_API_KEY) throw new UserError("사진에서 바코드를 못 찾았어. 바코드가 크게 나오게 다시 찍거나 모델명을 직접 입력해줘.", 503);
   const model = env.GEMINI_MODEL || "gemini-flash-latest";
   let data;
   try {

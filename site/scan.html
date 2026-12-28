@@ -27,7 +27,7 @@ header a{display:inline-block;padding:8px 0;font-size:14px}h1{margin:0 0 14px;fo
 #cam i{position:absolute;inset:30% 10%;border:3px solid #ffd400;border-radius:8px}#cam button{position:absolute;right:12px;bottom:12px;background:#fff;color:#1b1613}
 </style>
 <header><div class="in"><a href="./">← 핫딜 목록</a><h1>찍어서 가격 비교</h1>
-<div class="go"><button id="scan">바코드 찍기<small>제일 정확해</small></button><button id="photo">사진 찍기<small>상품이나 가격표</small></button></div>
+<div class="go"><button id="scan">바코드 찍기<small>제일 정확해</small></button><button id="photo">사진으로 찾기<small>바코드가 나오게</small></button></div>
 <form id="f"><input id="q" placeholder="바코드 번호나 모델명 직접 입력" aria-label="바코드 번호나 모델명" autocomplete="off"><button class="b">검색</button></form>
 <input id="file" type="file" accept="image/*" capture="environment" hidden></div></header>
 <div id="cam" hidden><video playsinline muted></video><i></i><button class="b" id="stop">닫기</button></div>
@@ -56,7 +56,7 @@ footer{border-top:2px solid var(--ink);margin-top:24px;padding-block:14px 40px;f
 <h2>온라인 가격</h2><p class="s" id="info"></p><ul id="list"></ul></section>
 <section id="hist" hidden><h2>최근 본 상품</h2><ul id="log"></ul></section>
 </main>
-<footer><div class="in">가격은 세금 포함이고 포인트는 기본 적립 기준이라 회원 등급이나 행사에 따라 달라. 사진으로 찾은 건 모델번호가 같은지 꼭 확인해. 사진은 상품을 알아내려고 Google Gemini로 보내지고 이 사이트에는 저장하지 않아.
+<footer><div class="in">가격은 세금 포함이고 포인트는 기본 적립 기준이라 회원 등급이나 행사에 따라 달라. 모델명으로 찾은 건 같은 제품인지 꼭 확인해. 찍은 사진은 저장하지 않아.
 <p><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a> · <a href="https://webservice.rakuten.co.jp/">Supported by Rakuten Developers</a></p></div></footer>
 <script>
 {

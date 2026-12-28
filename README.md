@@ -1,6 +1,6 @@
 # 일본 핫딜
 
-일본 특가 블로그 6곳의 RSS를 1시간마다 모아 한국어로 보여주고(`site/index.html`), 매장에서 찍은 상품의 온라인 가격을 비교하는(`site/scan.html`) 개인용 사이트.
+일본 특가 블로그 6곳의 RSS를 1시간마다 모아 보여주고(제목은 일본어 원문, 번역은 브라우저 기능 사용)(`site/index.html`), 매장에서 찍은 상품의 온라인 가격을 비교하는(`site/scan.html`) 개인용 사이트.
 
 ## 처음 한 번 설정
 1. Settings > Pages > Source를 **GitHub Actions**로 변경
@@ -8,7 +8,7 @@
 
 | 이름 | 용도 |
 |---|---|
-| `GEMINI_API_KEY` | 핫딜 번역, 사진 인식 |
+| `GEMINI_API_KEY` | (선택, 지금은 안 씀) 넣으면 제목 자동 번역과 사진 인식이 켜짐 |
 | `APP_PASSWORD` | 찍어서 비교에 쓸 가족용 비밀번호 (길게) |
 | `YAHOO_APP_ID` | 야후쇼핑 가격 (Client ID) |
 | `RAKUTEN_APP_ID`, `RAKUTEN_ACCESS_KEY` | 라쿠텐 가격 |

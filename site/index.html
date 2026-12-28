@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="ja"><head><meta charset="utf-8">
 <title>일본 핫딜</title>
 <meta name="claude:search" content="일본 특가 블로그 글을 모아 한국어로 보여주는 핫딜 게시판. 분야별 탭, 검색, 원화 환산, 관심 키워드 강조가 있고 누르면 원문으로 이동한다. 뽐뿌 같은 최신순 목록 화면.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,9 +25,9 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:900;color:#c8102e}
 #tabs button{flex:none;border:0;background:none;padding:0 12px;font-weight:700;color:var(--sub);border-bottom:4px solid transparent}
 #tabs [aria-pressed=true]{color:var(--red);border-color:var(--red)}
 </style>
-<header><div class="in"><a id="cam" href="scan.html">찍어서 가격 비교</a><h1>일본 핫딜</h1><p id="stat">불러오는 중</p>
-<input id="q" type="search" placeholder="상품명, 브랜드 검색 (한국어·일본어)" aria-label="검색"></div></header>
-<nav id="tabs" aria-label="분야"><div class="in"></div></nav>
+<header lang="ko" translate="no"><div class="in"><a id="cam" href="scan.html">찍어서 가격 비교</a><h1>일본 핫딜</h1><p id="stat">불러오는 중</p>
+<input id="q" type="search" placeholder="상품명, 브랜드 검색 (일본어·영어)" aria-label="검색"></div></header>
+<nav id="tabs" lang="ko" translate="no" aria-label="분야"><div class="in"></div></nav>
 <style>
 #keys{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding-block:10px;font-size:14px}
 #keys button,#keys input{height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 10px}
@@ -47,8 +47,8 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:900;color:#c8102e}
 footer{border-top:2px solid var(--ink);margin-top:20px;padding-block:14px 40px;font-size:14px;color:var(--sub)}
 footer a{color:var(--ink);display:inline-block;padding:10px 14px 10px 0}
 </style>
-<main class="in"><div id="keys"></div><ul id="list"></ul><p id="none" hidden></p><button id="more" hidden>더 보기</button></main>
-<footer><div class="in"><div>직접 확인할 곳<br>
+<main class="in"><div id="keys" lang="ko" translate="no"></div><ul id="list"></ul><p id="none" lang="ko" translate="no" hidden></p><button id="more" lang="ko" translate="no" hidden>더 보기</button></main>
+<footer lang="ko" translate="no"><div class="in"><div>직접 확인할 곳<br>
 <a href="https://kakaku.com/">카카쿠닷컴 최저가</a><a href="https://x.com/search?q=%E5%8D%8A%E9%A1%8D%20%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3&f=live">X 반값 쿠폰 실시간</a><a href="https://tokubai.co.jp/">토쿠바이 동네 전단지</a></div>
 <p id="src"></p><p>가격과 재고는 글이 올라온 시점 기준이야. 사기 전에 원문과 판매 페이지에서 확인해. 원화는 참고용 환산가. <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p></div></footer>
 <script>
@@ -68,13 +68,13 @@ function row(i){
   const li=el('li',(hit(i)?'hit ':'')+(i.end?'end':''));
   const h=el('div');h.append(link(i.url,i.ko||i.ja,'t'));li.append(h);
   if(i.img){const g=el('img');g.loading='lazy';g.alt='';g.referrerPolicy='no-referrer';g.onerror=()=>g.remove();g.src=i.img;li.append(g)}
-  const b=el('div'),p=el('div','p');
+  const b=el('div'),p=el('div','p');b.lang='ko';b.translate=false;
   if(i.price){p.append(el('b','',num(i.price)+'엔'));if(D.rate)p.append(el('span','','약 '+num(Math.round(i.price*D.rate/10)*10)+'원'))}
   if(i.off)p.append(el('span','off',i.off+'% 할인'));
   if(p.childNodes.length)b.append(p);
   if(i.note)b.append(el('div','n',i.note));
   li.append(b);
-  const m=el('div','m');
+  const m=el('div','m');m.lang='ko';m.translate=false;
   if(i.end)m.append(el('strong','','종료 '));
   m.append(i.src+' · '+ago(i.time)+' ');
   if(i.also.length){m.append(el('strong','',(i.also.length+1)+'곳에서 소개 '));i.also.forEach(a=>m.append(link(a.url,a.src)))}
@@ -90,7 +90,7 @@ function draw(){
   $('tabs').firstElementChild.replaceChildren(...CAT.map(([k,n])=>{const b=el('button','',n);b.setAttribute('aria-pressed',k===cat);b.onclick=()=>{cat=k;show=50;store.set('cat',k);draw();if(scrollY>$('tabs').offsetTop)scrollTo(0,$('tabs').offsetTop)};return b}));
 }
 function drawKeys(){
-  const f=el('input');f.id='newkey';f.placeholder='관심 키워드 추가';f.setAttribute('aria-label','관심 키워드 추가');
+  const f=el('input');f.id='newkey';f.placeholder='관심 키워드 (일본어·영어)';f.setAttribute('aria-label','관심 키워드 추가');
   const add=()=>{const v=f.value.trim();if(v&&!keys.includes(v)){keys.push(v);save()}};
   f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)add()};
   const b=el('button','','추가');b.onclick=add;

@@ -217,7 +217,7 @@ def translate(items):
     if not todo:
         return
     if not key:
-        log(f"[번역] GEMINI_API_KEY 없음 - {len(todo)}건은 일본어로 표시")
+        log(f"[번역] 키 없이 운영 중 - {len(todo)}건은 일본어 원문으로 표시")
         return
     fails = 0
     for s in range(0, len(todo), BATCH):
