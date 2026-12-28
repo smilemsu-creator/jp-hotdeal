@@ -3,7 +3,7 @@
 {"id": "kurasushi", "ko": "쿠라스시", "g": "초밥", "re": "くら寿司", "url": "https://www.kurasushi.co.jp"},
 {"id": "hama-sushi", "ko": "하마스시", "g": "초밥", "re": "はま寿司", "url": "https://www.hama-sushi.co.jp"},
 {"id": "kappasushi", "ko": "갓파스시", "g": "초밥", "re": "かっぱ寿司", "url": "https://www.kappasushi.jp"},
-{"id": "genkisushi", "ko": "우오베이", "g": "초밥", "re": "魚べい", "url": "https://genkisushi.co.jp"},
+{"id": "genkisushi", "ko": "우오베이", "g": "초밥", "re": "魚べい", "url": "https://www.google.com/search?q=%E9%AD%9A%E3%81%B9%E3%81%84+%E5%85%AC%E5%BC%8F"},
 {"id": "ginsara", "ko": "긴노사라", "g": "초밥", "re": "銀のさら", "url": "https://www.ginsara.jp"},
 {"id": "kyotaru", "ko": "교타루", "g": "초밥", "re": "京樽", "url": "https://www.kyotaru.co.jp"},
 {"id": "mcdonalds", "ko": "맥도날드", "g": "햄버거·치킨", "re": "マクドナルド|マック(?=の|、|「|で|が|、| )", "url": "https://www.mcdonalds.co.jp"},
