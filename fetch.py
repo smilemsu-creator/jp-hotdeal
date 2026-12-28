@@ -89,12 +89,20 @@ def http_url(u):
 
 
 def image_of(e, body):
+    # 사이트가 https라서 http 사진은 막힘 -> https로 바꿔 씀
+    return re.sub(r"^http://", "https://", find_image(e, body))
+
+
+def find_image(e, body):
     for key in ("media_content", "media_thumbnail"):
         for m in e.get(key, []):
             if http_url(m.get("url")):
                 return http_url(m["url"])
-    m = re.search(r'<img[^>]+src=["\']([^"\']+)', body)
-    return http_url(m.group(1)) if m else ""
+    for tag in re.findall(r"<img[^>]+>", body):
+        m = re.search(r'src=["\']([^"\']+)', tag)
+        if m and not re.search(r'(?:width|height)=["\']?1["\'\s>]', tag) and http_url(m.group(1)):  # 1px 추적용 제외
+            return http_url(m.group(1))
+    return ""
 
 
 def parse(src, raw):
