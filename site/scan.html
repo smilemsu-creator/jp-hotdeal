@@ -4,6 +4,7 @@
 <meta name="claude:search" content="일본 매장에서 바코드나 상품 사진을 찍으면 야후쇼핑과 라쿠텐 가격을 보여주고 매장 가격과 비교해주는 휴대폰용 도구. 아마존, 빅카메라, 요도바시, 카카쿠 검색으로 바로 넘어간다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd400'/%3E%3Cpath d='M8 6l8 9 8-9M9 16h14M9 21h14M16 15v12' fill='none' stroke='%23c8102e' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1b1613,#f4ece4);--sub:light-dark(#6d625a,#b3a69b);--line:light-dark(#ebe4dd,#342c25);--red:light-dark(#c8102e,#ff6b78);--mark:light-dark(#fff6c4,#3b3210)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -76,7 +77,10 @@ const boot=DEMO?Promise.resolve():Promise.all([
 async function call(path,body){
   await boot;
   if(DEMO)return structuredClone(DEMO[path]);
-  if(!api)throw Error('가격비교 서버가 아직 연결되지 않았어.');
+  if(!api){ // 서버 키가 없으면 쇼핑몰 검색 버튼만 보여줌
+    if(path==='/search')return{jan:body.jan||'',query:body.query||'',items:[],hidden:0,shops:[],off:true};
+    throw Error('사진에서 바코드를 못 찾았어. 바코드가 크게 나오게 다시 찍거나 모델명을 직접 입력해줘.');
+  }
   let r;
   try{r=await fetch(api+path,{method:'POST',headers:{'content-type':'application/json','x-pass':encodeURIComponent(store.get('pass',''))},body:JSON.stringify(body)})}
   catch{throw Error('인터넷 연결을 확인해줘.')}
@@ -151,14 +155,14 @@ function choose(items){
 const find=t=>run(async live=>{
   say('가격 찾는 중');
   let d=await call('/search',{jan:t.jan,query:t.query});
-  if(live()&&!d.items.length&&t.jan&&t.query)d=await call('/search',{query:t.query});
+  if(live()&&!d.off&&!d.items.length&&t.jan&&t.query)d=await call('/search',{query:t.query});
   if(!live())return;
   R={...t,...d,ko:t.ko||''};$('price').value=t.price||'';show();
 });
 const eff=i=>i.price-i.point;
 function best(){const f=R.items.filter(i=>i.ship==='free');return(f.length?f:R.items).reduce((a,b)=>!a||eff(b)<eff(a)?b:a,null)}
 function show(){
-  const b=best();$('out').hidden=false;
+  const b=best();$('out').hidden=false;['mine','v','info'].forEach(i=>$(i).hidden=!!R.off);$('info').previousElementSibling.hidden=!!R.off;document.querySelector('#links').previousElementSibling.textContent=R.off?'눌러서 가격 확인':'여기서도 확인';
   say(R.ko||R.items[0]?.name||(R.jan?'바코드 '+R.jan:R.query));
   const key=R.model||R.jan||R.query,k=encodeURIComponent(key);
   const L=[['아마존','https://www.amazon.co.jp/s?k='+k],['빅카메라','https://www.biccamera.com/bc/category/?q='+k],['요도바시','https://www.yodobashi.com/?word='+k]];

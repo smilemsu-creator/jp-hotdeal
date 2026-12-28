@@ -130,7 +130,7 @@ def fetch_one(feed):
     src, url = feed
     try:
         items = parse(src, get(url))
-        log(f"[수집] {src}: {len(items)}건")
+        log(f"[수집] {src}: {len(items)}건, 사진 {sum(bool(i['img']) for i in items)}건")
         return items, len(items) > 0
     except Exception as ex:
         log(f"[수집 실패] {src}: {ex}")
