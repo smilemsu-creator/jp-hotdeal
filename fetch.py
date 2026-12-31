@@ -154,7 +154,7 @@ def parse(src, raw):
             "cat": guess_cat(title, tags), "img": image_of(e, body),
             "asin": asins.pop() if len(asins) == 1 else "",
             "b": brands_of(title), "until": until_of(title, ts),
-            "end": "終了" in title or "売り切れ" in title, "also": [],
+            "end": "終了" in title or "売り切れ" in title, "also": [], "c": int(e["slash_comments"]) if str(e.get("slash_comments", "")).isdigit() else 0,
         })
     return out
 
@@ -209,6 +209,7 @@ def merge(old, new):
     for n in new:
         hit = urls.get(n["url"])
         if hit:
+            hit["c"] = max(hit.get("c", 0), n["c"])  # 댓글 수는 화제순에 씀
             if hit["url"] == n["url"] and hit["ja"] != n["ja"]:
                 hit.update({k: n[k] for k in ("ja", "price", "off", "end", "time", "b", "until")})
                 hit.pop("ko", None)
@@ -219,6 +220,7 @@ def merge(old, new):
                 hit["also"].append({"src": n["src"], "url": n["url"]})
             hit["asin"] = hit["asin"] or n["asin"]
             hit["img"] = hit["img"] or n["img"]
+            hit["c"] = max(hit.get("c", 0), n["c"])
         else:
             items.append(n)
             hit = n

@@ -20,24 +20,24 @@ h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.04em;flex:none}
 .scroll{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.scroll::-webkit-scrollbar{display:none}
 #cats{gap:20px}#cats button{flex:none;padding:0;min-height:48px;color:var(--sub);font-weight:600;border-bottom:3px solid transparent}
 #cats [aria-pressed=true]{color:var(--ink);font-weight:800;border-color:var(--ink)}
-#sort{gap:8px;padding-block:12px 4px}
+#sort{gap:18px;padding-block:6px 0}#sort button{flex:none;padding:0;font-size:14px;color:var(--sub)}#sort [aria-pressed=true]{color:var(--ink);font-weight:800}
 .chip{flex:none;border-radius:22px;background:var(--soft);padding:0 15px;font-size:15px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}.chip b{color:var(--red);margin-left:4px}.chip[aria-pressed=true] b{color:inherit}
 #stat{margin:8px 0 0;font-size:13px;color:var(--sub)}
 h2{font-size:18px;font-weight:800;margin:24px 0 10px}h3{font-size:14px;margin:18px 0 8px;color:var(--sub)}
-.wrap{display:flex;flex-wrap:wrap;gap:8px}
+:is(#br,#keys){margin-bottom:10px}.wrap{display:flex;flex-wrap:wrap;gap:8px}
 #list{list-style:none;margin:0;padding:0}
-#list .day{font-size:18px;font-weight:800;padding:22px 0 4px}
-#list .it{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding-block:14px;border-bottom:1px solid var(--line)}
-.pic{position:relative;width:112px;height:112px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;color:#9aa0ab;font-size:13px}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
-.seal{position:absolute;left:0;top:0;background:var(--tag);color:#c40018;font-weight:900;font-size:17px;line-height:1;padding:7px 9px 7px 8px;border-radius:10px 0 10px 0;letter-spacing:-.03em}
+#list .day{font-size:18px;font-weight:800;padding:18px 0 2px}#list .day:first-child{padding-top:4px}
+#list .it{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding-block:12px}
+.pic{position:relative;width:112px;height:112px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:#9aa0ab;font-size:13px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pic::after{content:'';position:absolute;inset:0;border:1px solid var(--line);border-radius:10px}
+.seal{position:absolute;z-index:1;left:0;top:0;background:var(--tag);color:#c40018;font-weight:900;font-size:17px;line-height:1;padding:7px 9px 7px 8px;border-radius:10px 0 10px 0;letter-spacing:-.03em}
 .seal small{font-size:12px;font-weight:800;margin-left:1px}
 .p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;line-height:1.2;margin-bottom:4px}.p b{font-size:21px;font-weight:900;letter-spacing:-.02em}.p span{font-size:16px;font-weight:600;color:var(--sub)}
 .t{text-decoration:none;font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .t.long{-webkit-line-clamp:3}.t::after{content:"";position:absolute;inset:0}.t:visited{color:var(--sub)}
 .tags{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:6px;font-size:13px;color:var(--sub)}.tags strong{color:var(--red)}.tags em{font-style:normal;font-weight:700;color:var(--ink)}
-.go{grid-column:2;position:relative;display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.go a{padding:10px 0 4px;font-weight:600}
+.go{position:relative;display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.go a{padding:7px 0;color:var(--sub);text-underline-offset:3px}
 .end .t{text-decoration:line-through}.end .pic,.end .p{opacity:.45}
 #more{display:block;width:100%;margin:18px 0;border-radius:10px;background:var(--soft);font-weight:700;min-height:50px}
 #none{padding:40px 0;color:var(--sub);text-align:center}
@@ -63,7 +63,7 @@ footer{margin-top:20px;padding-block:18px 28px;background:var(--soft);font-size:
 <nav id="nav" lang="ko" translate="no" aria-label="메뉴"><div class="in"><a href="./#deal" data-t="deal" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.6" cy="8.4" r="1"/></svg>핫딜</a><a href="./#brand" data-t="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 9l2-5h14l2 5c0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0"/></svg>브랜드</a><a href="scan.html" data-t="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 8v8M12 8v8M16 8v8"/></svg>찍어서 비교</a><a href="./#key" data-t="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 14.500 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2C20.500 14.500 12 20 12 20z"/></svg>관심</a></div></nav>
 <script>
 {
-const $=i=>document.getElementById(i),CAT=[['all','전체'],['life','생필품·식품'],['it','가전·IT'],['pay','쿠폰·페이'],['etc','책·패션·기타']],SORT=[['new','최신순'],['off','할인 큰 순'],['end','마감 임박']];
+const $=i=>document.getElementById(i),CAT=[['all','전체'],['life','생필품·식품'],['it','가전·IT'],['pay','쿠폰·페이'],['etc','책·패션·기타']],SORT=[['new','최신순'],['hot','화제순'],['off','할인 큰 순'],['end','마감 임박']];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('jhd_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('jhd_'+k,JSON.stringify(v))}catch{}}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const link=(u,x,c)=>{const a=el('a',c,x);if(/^https?:\/\//.test(u))a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
@@ -71,7 +71,7 @@ const num=n=>n.toLocaleString('ko-KR');
 // 한국어로 검색해도 일본어 글이 찾아지게
 const KO={커피:'コーヒー',신발:'シューズ|スニーカー|靴|ブーツ',운동화:'スニーカー|シューズ',기저귀:'おむつ|オムツ|パンパース|ムーニー|メリーズ',물티슈:'おしりふき|ウェット',아기:'ベビー|赤ちゃん',분유:'ミルク',유모차:'ベビーカー',라면:'ラーメン|カップ麺|カップヌードル',물:'天然水|ミネラルウォーター',맥주:'ビール',술:'ビール|ワイン|ウイスキー|焼酎|酒',쌀:'米|ごはん',고기:'肉|牛|豚',과자:'菓子|チョコ|スナック',초콜릿:'チョコ',휴지:'トイレットペーパー|ティッシュ',세제:'洗剤|アタック|アリエール',샴푸:'シャンプー',치약:'歯磨き|ハミガキ',마스크:'マスク',렌즈:'コンタクト|レンズ',가방:'バッグ|リュック|カバン',캐리어:'スーツケース|キャリー',옷:'シャツ|ジャケット|パンツ|パーカー|コート|ウェア|ダウン',양말:'靴下|ソックス',패딩:'ダウン|中綿',책:'Kindle|本',만화:'Kindle|漫画|コミック',충전기:'充電器',보조배터리:'モバイルバッテリー',이어폰:'イヤホン',헤드폰:'ヘッドホン',모니터:'モニター',노트북:'ノートPC|ノートパソコン',마우스:'マウス',키보드:'キーボード',게임:'ゲーム|Switch|PS5|Steam',드라이기:'ドライヤー',청소기:'掃除機|クリーナー',밥솥:'炊飯器',쿠폰:'クーポン',복주머니:'福袋',전기장판:'電気毛布|電気敷',장난감:'おもちゃ|レゴ|トミカ'};
 const alt=w=>[w,...(KO[w]||'').normalize('NFKC').toLowerCase().split('|').filter(Boolean)];
-let B=[],allHot=false,brand='',bq='',D={items:[]},tab='deal',cat=store.get('cat','all'),sort='new',priced=false,keys=store.get('keys',[]),show=40;
+let B=[],allHot=false,brand='',bq='',D={items:[]},tab='deal',cat=store.get('cat','all'),sort='new',keys=store.get('keys',[]),show=40;
 if(!CAT.some(c=>c[0]===cat))cat='all';
 const nameOf=id=>B.find(b=>b.id===id)?.ko||'';
 const text=i=>[i.ko,i.ja,i.note,...(i.b||[]).map(nameOf)].join(' ').normalize('NFKC').toLowerCase();
@@ -83,7 +83,10 @@ const jst=s=>new Date(s*1000+324e5),dayNo=s=>Math.floor((s+32400)/86400);
 const dayName=s=>{const n=dayNo(now())-dayNo(s),d=jst(s);return n<=0?'오늘':n===1?'어제':(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'};
 const left=i=>{const n=dayNo(i.until)-dayNo(now()),d=jst(i.until);return n<=0?'오늘 마감':n===1?'내일 마감':(d.getUTCMonth()+1)+'/'+d.getUTCDate()+' 마감'};
 // 가격·할인율은 따로 크게 보여주니 제목 앞머리의 같은 말은 뺀다
-const clean=(s,i)=>{const r=s.replace(/【([^】]*)】/g,(m,x)=>{x=x.normalize('NFKC');return i.price&&x===num(i.price)+'円'||i.off&&x.replace(/\s/g,'').toUpperCase()===i.off+'%OFF'||i.until&&/^(本日限定|\d+時まで)$/.test(x)?'':m}).trim();return r||s};
+const clean=(s,i)=>{const r=s.replace(/【([^】]*)】/g,(m,x)=>{x=x.normalize('NFKC');return i.price&&x===num(i.price)+'円'||i.off&&x.replace(/\s/g,'').toUpperCase()===i.off+'%OFF'||/^(最大)?\d+%OFF!?$/i.test(x)||/^(本日限定|本日迄|\d+[時日](まで|迄)|タイムセール(で\d+%OFF)?|訳あり|わけあり|まだある|随時更新)$/.test(x)?'':m}).trim();return r||s};
+// 화제순: 여러 곳에서 소개 > 댓글 > 할인율, 하루 반이 지날 때마다 절반으로
+const isDeal=i=>i.price||i.off||i.until||i.also.length||/クーポン|セール|特価|半額|無料|還元|福袋|OFF|オフ/i.test(i.ja);
+const score=i=>(1+i.also.length*4+Math.min(i.c||0,40)/8+(i.off||0)/40)*Math.pow(.5,(now()-i.time)/129600);
 const press=(n,on,f,c)=>{const b=el('button',c||'',n);b.type='button';b.setAttribute('aria-pressed',on);b.onclick=f;return b};
 const redraw=()=>{show=40;draw()};
 function drawBrand(){
@@ -104,7 +107,7 @@ function row(i){
   const li=el('li','it'+(over(i)?' end':'')),pic=el('div','pic'),b=el('div');
   const ui=e=>{e.lang='ko';e.translate=false;return e};
   ui(pic).append('사진 없음');
-  if(i.img){const g=el('img');g.loading='lazy';g.alt='';g.referrerPolicy='no-referrer';g.onerror=()=>g.remove();g.src=i.img;pic.append(g)}
+  if(i.img){const g=el('img');g.loading='lazy';g.alt='';g.referrerPolicy='no-referrer';g.onerror=()=>g.remove();g.onload=()=>g.style.background='#fff';g.src=i.img;pic.append(g)}
   if(i.off){const s=el('span','seal',i.off+'%');s.append(el('small','','할인'));pic.append(s)}
   if(i.price){const p=ui(el('div','p'));p.append(el('b','',num(i.price)+'엔'));if(D.rate)p.append(el('span','',num(Math.round(i.price*D.rate/10)*10)+'원'));b.append(p)}
   b.append(link(i.url,clean(i.ko||i.ja,i),i.price?'t':'t long'));
@@ -114,32 +117,32 @@ function row(i){
   if(/送料無料|送料込/.test(j))m.append(el('em','',/プライム/.test(j)?'프라임 무료배송':'무료배송'));
   if(/クーポン/.test(j))m.append(el('em','','쿠폰'));
   if(/訳あり|わけあり/.test(j))m.append(el('em','','흠 있는 상품'));
-  if(i.also.length)m.append(el('em','',(i.also.length+1)+'곳에서 소개'));
+  if(i.also.length)m.append(el('em','',(i.also.length+1)+'곳 소개'));if(i.c>4)m.append(el('em','','댓글 '+i.c));
   if(tab==='brand')(i.b||[]).map(nameOf).filter(Boolean).forEach(n=>m.append(el('em','',n)));
-  m.append(el('span','',ago(i.time)),el('span','',i.src));
+  m.append(el('span','',ago(i.time)));
   b.append(m);li.append(pic,b);
-  if(/^[A-Z0-9]{10}$/.test(i.asin||'')){const g=ui(el('div','go'));g.append(link('https://www.amazon.co.jp/dp/'+i.asin,'아마존에서 보기'),link('https://keepa.com/#!product/5-'+i.asin,'가격 변화'));li.append(g)}
+  if(/^[A-Z0-9]{10}$/.test(i.asin||'')){const g=ui(el('div','go'));g.append(link('https://www.amazon.co.jp/dp/'+i.asin,'아마존'),link('https://keepa.com/#!product/5-'+i.asin,'가격 변화'));b.append(g)}
   return li;
 }
 function draw(){
   const q=$('q').value.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
   let L=D.items.filter(i=>!i.hide&&(tab==='brand'?(i.b||[]).length&&(!brand||i.b.includes(brand)):tab==='key'?hit(i):(!i.news||q.length)&&(cat==='all'||i.cat===cat))&&q.every(w=>has(i,w)));
   if(tab==='deal'){
-    if(priced)L=L.filter(i=>i.price);
+    if(sort==='hot')L=L.filter(i=>!over(i)&&isDeal(i)).map(i=>[score(i),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
     if(sort==='off')L=L.filter(i=>i.off&&!over(i)).sort((a,b)=>b.off-a.off);
     if(sort==='end')L=L.filter(i=>i.until&&!over(i)).sort((a,b)=>a.until-b.until);
   }else L.sort((a,b)=>!!over(a)-!!over(b));
   $('catbox').hidden=$('sort').hidden=tab!=='deal';$('br').hidden=tab!=='brand';$('keys').hidden=tab!=='key';
   document.querySelectorAll('#nav a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('cats').replaceChildren(...CAT.map(([k,n])=>press(n,k===cat,()=>{cat=k;store.set('cat',k);redraw();scrollTo(0,0)})));
-  $('sort').replaceChildren(...SORT.map(([k,n])=>press(n,k===sort,()=>{sort=k;redraw()},'chip')),press('가격 있는 것만',priced,()=>{priced=!priced;redraw()},'chip'));
+  $('sort').replaceChildren(...SORT.map(([k,n])=>press(n,k===sort,()=>{sort=k;redraw();scrollTo(0,0)})));
   document.getElementById('allbr')?.remove();
   if(tab==='brand'){const x=drawBrand();x.id='allbr';$('more').after(x)}
   const P=[];let d='';
   L.slice(0,show).forEach(i=>{if(tab==='deal'&&sort==='new'){const n=dayName(i.time);if(n!==d){d=n;const h=el('li','day',n);h.lang='ko';h.translate=false;P.push(h)}}P.push(row(i))});
   $('list').replaceChildren(...P);
   $('more').hidden=L.length<=show;$('none').hidden=!!L.length;
-  $('stat').textContent=(D.updated?num(L.length)+'개, '+ago(D.updated)+' 갱신'+(D.rate?', 100엔 = '+num(Math.round(D.rate*100))+'원':''):'불러오는 중');
+  $('stat').hidden=!!D.updated;
   $('none').textContent=tab==='key'&&!keys.length?'위에 찾는 물건을 넣어 두면 할인 글이 올라올 때 여기 모여.':tab==='brand'?'지금 모인 할인 소식이 없어. 공식 사이트에서 확인해봐.':q.length?'찾는 글이 없어. 일본어나 영어로도 검색해봐.':'조건에 맞는 글이 없어.';
 }
 function drawKeys(){
@@ -151,7 +154,7 @@ function drawKeys(){
 }
 function save(){store.set('keys',keys);drawKeys();redraw()}
 function route(){const t=location.hash.slice(1);tab=['deal','brand','key'].includes(t)?t:'deal';$('q').value='';redraw();scrollTo(0,0)}
-function start(d){D=d;$('src').textContent='모으는 곳: '+d.sources.map(s=>s.name+(s.ok?'':' (이번 수집 실패)')).join(', ');route()}
+function start(d){D=d;$('src').textContent=ago(d.updated)+' 갱신'+(d.rate?', 100엔 = '+num(Math.round(d.rate*100))+'원':'')+'. 모으는 곳: '+d.sources.map(s=>s.name+(s.ok?'':' (이번 수집 실패)')).join(', ');route()}
 $('q').oninput=redraw;$('more').onclick=()=>{show+=40;draw()};onhashchange=route;
 drawKeys();
 if(window.DEALS)start(window.DEALS);
