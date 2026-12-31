@@ -111,7 +111,7 @@ function row(i){
   if(i.note)b.append(el('div','',i.note));
   const m=ui(el('div','tags')),j=i.ja.normalize('NFKC');
   if(over(i))m.append(el('strong','','종료'));else if(i.until)m.append(el('strong','',left(i)));
-  if(/送料無料|送料込/.test(j))m.append(el('em','','무료배송'));
+  if(/送料無料|送料込/.test(j))m.append(el('em','',/プライム/.test(j)?'프라임 무료배송':'무료배송'));
   if(/クーポン/.test(j))m.append(el('em','','쿠폰'));
   if(/訳あり|わけあり/.test(j))m.append(el('em','','흠 있는 상품'));
   if(i.also.length)m.append(el('em','',(i.also.length+1)+'곳에서 소개'));
